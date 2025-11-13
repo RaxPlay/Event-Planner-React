@@ -11,16 +11,22 @@ const initialState = [{
 const eventReducer = (state = initialState, action = {}) => {
   switch (action.type) {
     case 'ADD-EVENT': 
-      console.log(action.payload);
       return [...state, action.payload];
     case 'DELETE-EVENT': 
       return (
         state.filter(event => event.id != action.payload)
       )
+    case 'EDIT-EVENT': 
+      return action.payload
   }
 }
 
 export const App = () => {
+  const [isEditing, setIsEditing] = useState(false); 
+  const [editEventName, setEditEventName] = useState('');
+  const [editDate, setEditDate] = useState('');
+  const [editTime, setEditTime] = useState(''); 
+
   const [newState, dispatch] = useReducer(eventReducer, initialState);
 
   const [time, setTime] = useState('');
@@ -74,9 +80,19 @@ export const App = () => {
     dispatch(action);
   }
 
-  const editEvent = () => {
-    const action = () => {
-      
+  const editEvent = ({eventName, date, time}) => {
+    const turnToEditMode = () => {
+      if(!isEditing){
+        setIsEditing(true);
+      }
+      else {
+        setIsEditing(false);
+      }
+    }
+
+    const action = {
+      type: "EDIT-EVENT",
+      payload: turnToEditMode
     }
 
     dispatch(action);
@@ -111,7 +127,7 @@ export const App = () => {
                 </div>
                 <div className='event-buttons-container'>
                   <button className='edit-event-btn' onClick={() => editEvent(event)}>
-                    <i class="fa-solid fa-pen-to-square"></i>
+                    <i className="fa-solid fa-pen-to-square"></i>
                   </button>
                   <button className='delete-event-btn' onClick={() => deleteEvent(event)}>
                     🗑️
