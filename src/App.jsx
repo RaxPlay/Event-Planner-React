@@ -45,7 +45,9 @@ export const App = () => {
     event.preventDefault();
 
     if(eventName == '' || time == '' || date == ''){
-      return;
+      console.error("Please fill all the inputs.");
+      alert('Please fill all the inputs.');
+      return
     }
 
     const newEvent = {
@@ -74,7 +76,7 @@ export const App = () => {
 
   const editEvent = () => {
     const action = () => {
-    
+      
     }
 
     dispatch(action);
@@ -82,33 +84,43 @@ export const App = () => {
 
   return (
     <>
-      <div className='add-event-container'>
-        <form action="add-event" onSubmit={addEvent}>
-          <input type="text" value={eventName} onChange={getEventName}/>
-          <input type="time" value={time} onChange={getTimeFunction}/>
-          <input type="date" value={date} onChange={getDateFunction}/>
+      <h1>Event-Manager</h1>
 
-          <button type='submit' onClick={ addEvent }>
-            <i className='fa-solid fa-arrow-right'></i>
-          </button>
-        </form>
+      <div className="form-container">  
+        <div id='add-event-container'>
+          <form action="add-event" onSubmit={addEvent}>
+            <input type="text" value={eventName} onChange={getEventName}/>
+            <input type="time" value={time} onChange={getTimeFunction}/>
+            <input type="date" value={date} onChange={getDateFunction}/>
+
+            <button type='submit' onClick={ addEvent }>
+              <i className='fa-solid fa-arrow-right'></i>
+            </button>
+          </form>
+        </div>
       </div>
-      <div className='event-container'>
-        {newState.map(event => {
-          return(
-            <div key={event.id}> 
-              <span> {event.eventName} </span>
-              <span> on: {event.date} at: {event.time} </span>
-              <button className='edit-event-btn' onClick={() => editEvent(event)}>
-                <i class="fa-solid fa-pen-to-square"></i>
-              </button>
-              <button className='delete-event-btn' onClick={() => deleteEvent(event)}>
-                🗑️
-              </button>
-            </div>
-          )
-        })}
-      </div>
+        <div id='events-container'>
+          {newState.map(event => {
+            return(
+              <div key={event.id} id='event'> 
+                <div className='event-name-cont'>
+                  <span> {event.eventName} </span>
+                </div>
+                <div>
+                  <span> on: {event.date} at: {event.time} </span>
+                </div>
+                <div className='event-buttons-container'>
+                  <button className='edit-event-btn' onClick={() => editEvent(event)}>
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </button>
+                  <button className='delete-event-btn' onClick={() => deleteEvent(event)}>
+                    🗑️
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+        </div>
     </>
   )
 }
