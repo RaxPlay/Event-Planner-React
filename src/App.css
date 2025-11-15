@@ -58,7 +58,7 @@ button{
 #event .event-buttons-container{
     display: flex;
     gap: 10px;
-    
+    margin-top: 5px;   
 }
 
 #event .edit-event-btn{

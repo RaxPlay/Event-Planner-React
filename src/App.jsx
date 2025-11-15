@@ -1,5 +1,6 @@
-import { useReducer, useState } from 'react'
+import { useReducer, useState, useEffect } from 'react'
 import './App.css'
+import { getItem, setItem } from './components/localStorage';
 
 const initialState = [{
   id: new Date().getTime(),
@@ -16,35 +17,31 @@ const eventReducer = (state = initialState, action = {}) => {
       return (
         state.filter(event => event.id != action.payload)
       )
-    case 'EDIT-EVENT': 
-      return action.payload
+    /*case 'EDIT-EVENT': 
+      return action.payload*/
   }
 }
 
 export const App = () => {
-  const [isEditing, setIsEditing] = useState(false); 
-  const [editEventName, setEditEventName] = useState('');
-  const [editDate, setEditDate] = useState('');
-  const [editTime, setEditTime] = useState(''); 
-
+  /*
+  const [isEditing, setIsEditing] = useState(false);
+  */
   const [newState, dispatch] = useReducer(eventReducer, initialState);
 
+  const [eventName, setEventName] = useState('')
   const [time, setTime] = useState('');
-
-  const [eventName, setEventName] = useState('');
-
   const [date, setDate] = useState('');
 
-  const getTimeFunction = () => {
+  const getEventName = () => {
+    event.preventDefault();
+    setEventName(event.target.value);
+  }
+  const getTime = () => {
     setTime(event.target.value);
   }
-
-  const getDateFunction = () => {
+  const getDate = () => {
+    event.preventDefault();
     setDate(event.target.value);
-  }
-
-  const getEventName = () => {
-    setEventName(event.target.value);
   }
 
   const addEvent = (event) => {
@@ -58,9 +55,9 @@ export const App = () => {
 
     const newEvent = {
       id: new Date().getTime(),
-      eventName: `${eventName}`,
-      time: `${time}`,
-      date: `${date}`
+      eventName: eventName,
+      time: time,
+      date: date
     };
 
     const action = {
@@ -80,6 +77,7 @@ export const App = () => {
     dispatch(action);
   }
 
+  /*
   const editEvent = ({eventName, date, time}) => {
     const turnToEditMode = () => {
       if(!isEditing){
@@ -97,6 +95,7 @@ export const App = () => {
 
     dispatch(action);
   }
+  */
 
   return (
     <>
@@ -105,15 +104,15 @@ export const App = () => {
       <div className="form-container">  
         <div id='add-event-container'>
           <form action="add-event" onSubmit={addEvent}>
-            <input type="text" value={eventName} onChange={getEventName}/>
-            <input type="time" value={time} onChange={getTimeFunction}/>
-            <input type="date" value={date} onChange={getDateFunction}/>
+            <input type="text" value={eventName} onChange={(getEventName)}/>
+            <input type="time" value={time} onChange={getTime}/>
+            <input type="date" value={date} onChange={getDate}/>
 
             <button type='submit' onClick={ addEvent }>
               <i className='fa-solid fa-arrow-right'></i>
             </button>
           </form>
-        </div>
+        </div>  
       </div>
         <div id='events-container'>
           {newState.map(event => {
@@ -142,7 +141,6 @@ export const App = () => {
 }
 
 /*  
-  1. Let users create, edit, and delete events
-  2. Integrate a date picker
-  3. MAYBE: Sync with google calendar
+  1. Edit events
+  2. Saving events to localStorage.
 */
